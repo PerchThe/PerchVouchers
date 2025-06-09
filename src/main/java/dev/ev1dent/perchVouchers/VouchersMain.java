@@ -1,6 +1,6 @@
 package dev.ev1dent.perchVouchers;
 
-import dev.ev1dent.perchVouchers.commands.CommandVoucher;
+import dev.ev1dent.perchVouchers.commands.CommandVoucherBrigadier;
 import dev.ev1dent.perchVouchers.listeners.InventoryClickListener;
 import dev.ev1dent.perchVouchers.listeners.PlayerInteractListener;
 import dev.ev1dent.perchVouchers.utils.ConfigManager;
@@ -28,8 +28,8 @@ public final class VouchersMain extends JavaPlugin implements Listener {
     @SuppressWarnings("UnstableApiUsage")
     @Override
     public void onLoad() {
-        this.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, 
-            event -> event.registrar().register(new CommandVoucher().constructCommand(), "gives voucher")
+        this.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS,
+            event -> CommandVoucherBrigadier.register(event.registrar())
         );
     }
 
