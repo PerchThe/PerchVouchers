@@ -27,6 +27,7 @@ import java.util.HashMap;
 @Command("perchvouchers")
 @Permission("perchvouchers.use")
 @Description("gives voucher")
+@NullMarked
 final class CommandVoucher {
 
     @SuppressWarnings("UnstableApiUsage")
@@ -41,20 +42,8 @@ final class CommandVoucher {
     private final ConfigManager configManager = new ConfigManager();
     private final Utils Utils = new Utils();
 
-    /**
-     * This command is currently broken because of incorrect literal passing
-     */
     @Executes("give")
-    void giveTool(CommandSender sender, @Executor Player player, @Literal("tool") String $tool, @IntArg(min = 1) int amount) {
-        give(sender, player, "tool", amount);
-    }
-
-    @Executes("give")
-    void giveArmor(CommandSender sender, @Executor Player player, @Literal("armor") String $armor, @IntArg(min = 1) int amount) {
-        give(sender, player, "armor", amount);
-    }
-
-    void give(CommandSender sender, Player player, String type, int amount) {
+    void giveTool(CommandSender sender, @Executor Player player, @Literal({"tool", "armor"}) String type, @IntArg(min = 1) int amount) {
         for (int i = 0; i < amount; i++) {
             ItemStack tool = switch (type) {
                 case "tool" -> new ItemStackBuilder()
