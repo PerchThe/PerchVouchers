@@ -11,7 +11,6 @@ import org.bukkit.persistence.PersistentDataType;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 public class ItemStackBuilder {
     Utils Utils = new Utils();
@@ -54,7 +53,6 @@ public class ItemStackBuilder {
             meta.lore(lore);
 
             PersistentDataContainer container = meta.getPersistentDataContainer();
-            container.set(voucherPlugin().getKey(), PersistentDataType.STRING, UUID.randomUUID().toString());
             container.set(new NamespacedKey(voucherPlugin(), "ItemType"), PersistentDataType.STRING, itemType);
 
             itemStack.setItemMeta(meta);

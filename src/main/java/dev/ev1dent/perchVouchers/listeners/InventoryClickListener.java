@@ -25,19 +25,35 @@ public class InventoryClickListener implements Listener {
     @EventHandler
     public void onInventoryClick(InventoryClickEvent event) {
         ItemStack cursorItem = event.getCursor();
+        ItemStack currentItem = event.getCurrentItem();
+
+        stripLegacyUuid(cursorItem);
+        stripLegacyUuid(currentItem);
 
         if (!isCustomItem(cursorItem)) {
             return;
         }
 
-        if (isArmor(event.getCurrentItem()) && isArmorVoucher(cursorItem)) {
+        if (isArmor(currentItem) && isArmorVoucher(cursorItem)) {
             handleUnbreakable(event);
             event.setCancelled(true);
         }
 
-        if (isTool(event.getCurrentItem()) && isToolVoucher(cursorItem)) {
+        if (isTool(currentItem) && isToolVoucher(cursorItem)) {
             handleUnbreakable(event);
             event.setCancelled(true);
+        }
+    }
+
+    private void stripLegacyUuid(ItemStack item) {
+        if (item == null || !item.hasItemMeta()) return;
+        ItemMeta meta = item.getItemMeta();
+        PersistentDataContainer pdc = meta.getPersistentDataContainer();
+        NamespacedKey itemTypeKey = new NamespacedKey(voucherPlugin(), "ItemType");
+        NamespacedKey uuidKey = voucherPlugin().getKey();
+        if (pdc.has(itemTypeKey, PersistentDataType.STRING) && pdc.has(uuidKey, PersistentDataType.STRING)) {
+            pdc.remove(uuidKey);
+            item.setItemMeta(meta);
         }
     }
 
@@ -72,7 +88,9 @@ public class InventoryClickListener implements Listener {
     }
 
     private boolean isCustomItem(ItemStack item) {
-        return item.getItemMeta() != null && item.getItemMeta().getPersistentDataContainer().has(voucherPlugin().getKey(), PersistentDataType.STRING);
+        return item != null
+                && item.getItemMeta() != null
+                && item.getItemMeta().getPersistentDataContainer().has(new NamespacedKey(voucherPlugin(), "ItemType"), PersistentDataType.STRING);
     }
 
     private boolean isArmorVoucher(ItemStack item) {
